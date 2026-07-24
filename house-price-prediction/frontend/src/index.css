@@ -1,0 +1,354 @@
+:root {
+    --ink: #0d1e34;
+    --panel: #14314f;
+    --panel-2: #182f4c;
+    --line: rgba(140, 205, 235, 0.16);
+    --line-strong: rgba(140, 205, 235, 0.32);
+    --blueprint: #7ec8e3;
+    --text: #eaf2f8;
+    --muted: #93aac4;
+    --amber: #e3a857;
+    --amber-dim: #b9853f;
+    --error: #e88a7d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    margin: 0;
+}
+
+.mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.app-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+}
+
+.header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.header .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--blueprint);
+    margin-bottom: 8px;
+}
+
+.header h1 {
+    font-size: 34px;
+    color: var(--text);
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 360px;
+    line-height: 1.5;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+@media (max-width: 880px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* --- Signature blueprint house panel --- */
+
+.blueprint-panel {
+    position: relative;
+    top: 0;
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    border-radius: 4px;
+    padding: 28px 24px 24px;
+}
+
+.blueprint-panel svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.house-line {
+    fill: none;
+    stroke: var(--blueprint);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: draw 2.4s ease forwards;
+}
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.dim-label {
+    fill: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+}
+
+.result-stamp {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line-strong);
+}
+
+.result-stamp .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.stamp-seal {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 118px;
+    border: 2px solid var(--amber);
+    border-radius: 6px;
+    color: var(--amber);
+    transform: rotate(-1.2deg);
+    padding: 14px 10px;
+    position: relative;
+}
+
+.stamp-seal::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid var(--amber-dim);
+    border-radius: 3px;
+}
+
+.stamp-seal .price {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.stamp-seal .caption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    color: var(--amber-dim);
+}
+
+.stamp-placeholder {
+    border: 1px dashed var(--line-strong);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    min-height: 118px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+}
+
+.error-box {
+    border: 1px solid var(--error);
+    color: var(--error);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-top: 22px;
+}
+
+
+/* --- Form --- */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.section {
+    border: 1px solid var(--line-strong);
+    background: var(--panel-2);
+    border-radius: 4px;
+    padding: 20px 22px 22px;
+}
+
+.section h2 {
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blueprint);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section h2::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line-strong);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 640px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
+}
+
+.field input,
+.field select {
+    background: var(--ink);
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    border-radius: 3px;
+    padding: 9px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--blueprint);
+}
+
+.submit-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+button.submit {
+    background: var(--amber);
+    color: #1a1206;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 13px 26px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+button.submit:hover {
+    background: #edb972;
+}
+
+button.submit:active {
+    transform: translateY(1px);
+}
+
+button.submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.hint {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.api-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.api-note code {
+    color: var(--blueprint);
+}
+
+footer.foot {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-strong);
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
